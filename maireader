@@ -4,9 +4,9 @@ import os
 import re
 
 try:
-    import pillow_jxl
+    import pylibjxl
 except ImportError:
-    print("Warning: Could not import pillow_jxl, may not have JXL support")
+    print("Warning: Could not import pylibjxl, may not have JXL support")
     pass
 from PIL import Image
 
@@ -369,6 +369,8 @@ class MangaViewer(QMainWindow):
         return super().eventFilter(source, event)
 
 if __name__ == "__main__":
+    pylibjxl.register_pillow()
+
     path = "."
     if len(sys.argv) == 2:
         path = sys.argv[1]

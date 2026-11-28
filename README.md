@@ -13,7 +13,7 @@ maireader is a simple manga reader with support for two-page spread reading and 
 - Python 3
 - PyQt6
 - PIL
-- pillow_jxl (optional, for JXL support)
+- pylibjxl (optional, for JXL support)
 
 # Usage
 Launch maireader with the path to a directory containing numbered page files (0.jxl, 1.jxl, and so on):
