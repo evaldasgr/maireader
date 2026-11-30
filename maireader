@@ -137,12 +137,14 @@ class MangaViewer(QMainWindow):
         # Convert to a Qt image immediately as Qt image operations are faster
         try:
             pil_img = Image.open(fn)
+            # If the image is corrupt, pylibjxl may not fail in open(), but may
+            # fail in convert()
+            if pil_img.mode != "RGBA":
+                pil_img = pil_img.convert("RGBA")
         except:
             print(f"Error: Could not load image {fn}")
             # Substitute fake 1px image for now
             pil_img = Image.new(size=(1, 1), mode="RGBA")
-        if pil_img.mode != "RGBA":
-            pil_img = pil_img.convert("RGBA")
         data = pil_img.tobytes("raw", "RGBA")
         qimg = QImage(data, pil_img.width, pil_img.height, QImage.Format.Format_RGBA8888)
         return QPixmap.fromImage(qimg)
