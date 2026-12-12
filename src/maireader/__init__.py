@@ -1,13 +1,8 @@
-#!/usr/bin/python3
 import sys
 import os
 import re
 
-try:
-    import pylibjxl
-except ImportError:
-    print("Warning: Could not import pylibjxl, may not have JXL support")
-    pass
+import pylibjxl
 from PIL import Image
 
 from PyQt6.QtWidgets import (QScrollArea, QMainWindow, QApplication, QWidget,
@@ -370,7 +365,7 @@ class MangaViewer(QMainWindow):
 
         return super().eventFilter(source, event)
 
-if __name__ == "__main__":
+def main():
     pylibjxl.register_pillow()
 
     path = "."

@@ -1,0 +1,21 @@
+[project]
+name = "maireader"
+version = "0.1.0"
+description = "Simple manga reader with page spread and JXL support"
+readme = "README.md"
+authors = [
+    { name = "Evaldas Granickas", email = "evaldasgr@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "pillow>=11.0.0",
+    "pylibjxl>=0.5.0",
+    "pyqt6>=6.1.0",
+]
+
+[project.scripts]
+maireader = "maireader:main"
+
+[build-system]
+requires = ["uv_build>=0.6.6,<0.14.0"]
+build-backend = "uv_build"
